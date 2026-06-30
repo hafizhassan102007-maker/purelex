@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { apiFetch } from '../api';
-import { X, CheckCircle, CreditCard, ChevronRight } from 'lucide-react';
+import { X, CheckCircle, CreditCard, ChevronRight, Loader } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function CheckoutModal({ isOpen, onClose, checkoutItems, onOrderSuccess }) {
@@ -95,12 +95,27 @@ export default function CheckoutModal({ isOpen, onClose, checkoutItems, onOrderS
           </button>
 
           {!success ? (
-            /* Checkout Form */
-            <form onSubmit={handleSubmit} className="p-8">
-              <span className="text-[10px] uppercase tracking-[0.3em] text-luxury-gold font-semibold mb-2 block font-sans">
-                PureLux Skincare
-              </span>
-              <h2 className="font-serif text-2xl font-bold text-luxury-charcoal mb-6">Complete Purchase</h2>
+            loading ? (
+              /* Processing state */
+              <div className="p-12 text-center flex flex-col items-center justify-center min-h-96">
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
+                  className="mb-6"
+                >
+                  <Loader className="text-luxury-gold" size={48} />
+                </motion.div>
+                <h2 className="font-serif text-2xl font-bold text-luxury-charcoal mb-2">Processing Order</h2>
+                <p className="font-sans text-sm text-luxury-stone font-light">
+                  Please wait while we confirm your order...
+                </p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="p-8">
+                <span className="text-[10px] uppercase tracking-[0.3em] text-luxury-gold font-semibold mb-2 block font-sans">
+                  PureLux Skincare
+                </span>
+                <h2 className="font-serif text-2xl font-bold text-luxury-charcoal mb-6">Complete Purchase</h2>
 
               {/* Order Summary banner */}
               <div className="bg-luxury-ivory border border-luxury-champagne/20 p-4 mb-6 rounded-sm">
@@ -205,6 +220,7 @@ export default function CheckoutModal({ isOpen, onClose, checkoutItems, onOrderS
                 </button>
               </div>
             </form>
+            )
           ) : (
             /* Success confirmation card */
             <div className="p-8 text-center flex flex-col items-center">

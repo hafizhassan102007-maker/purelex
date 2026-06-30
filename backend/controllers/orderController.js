@@ -30,12 +30,15 @@ export const createOrder = async (req, res) => {
       totalAmount: parseFloat(totalAmount)
     });
 
-    await sendOrderConfirmationEmail({
+    // Send email asynchronously (fire and forget) to avoid delaying response
+    sendOrderConfirmationEmail({
       customerName,
       customerEmail,
       orderId: newOrder.id || newOrder._id,
       totalAmount: parseFloat(totalAmount),
       items
+    }).catch(error => {
+      console.error('Background email send failed:', error.message);
     });
 
     res.status(201).json(newOrder);
