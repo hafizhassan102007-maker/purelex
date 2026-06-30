@@ -11,12 +11,16 @@ const getApiBaseUrl = () => {
       return 'http://localhost:5000';
     }
 
+    if (host === 'purelex.onrender.com') {
+      return 'https://purelex-backend.onrender.com';
+    }
+
     if (host === 'purelux.onrender.com') {
       return 'https://purelux-backend.onrender.com';
     }
   }
 
-  return 'https://purelux-backend.onrender.com';
+  return 'https://purelex-backend.onrender.com';
 };
 
 export const getApiUrl = (path = '') => {

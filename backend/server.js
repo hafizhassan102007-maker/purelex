@@ -11,9 +11,22 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+const allowedOrigins = [
+  'https://purelex.onrender.com',
+  'https://purelux.onrender.com',
+  'http://localhost:5173',
+  'http://localhost:3000'
+];
+
 // Middleware
 app.use(cors({
-  origin: ['https://purelux.onrender.com', 'http://localhost:5173', 'http://localhost:3000'],
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   credentials: true,
 }));
 app.use(express.json());
