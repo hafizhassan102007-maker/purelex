@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { apiFetch } from '../api';
 import { Shield, Plus, Trash2, Mail, ShoppingBag, Eye, Calendar, LogOut, ArrowLeft } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -38,11 +39,11 @@ export default function AdminPanel({ onClose, products, onDeleteProduct, onAddPr
     try {
       const headers = { 'x-admin-password': adminToken };
       
-      const ordersRes = await fetch('/api/orders', { headers });
+      const ordersRes = await apiFetch('/api/orders', { headers });
       const ordersData = await ordersRes.json();
       if (ordersRes.ok) setOrders(ordersData);
 
-      const feedbackRes = await fetch('/api/feedback', { headers });
+      const feedbackRes = await apiFetch('/api/feedback', { headers });
       const feedbackData = await feedbackRes.json();
       if (feedbackRes.ok) setFeedback(feedbackData);
     } catch (err) {
@@ -54,7 +55,7 @@ export default function AdminPanel({ onClose, products, onDeleteProduct, onAddPr
     e.preventDefault();
     setLoginError('');
     try {
-      const response = await fetch('/api/admin/verify', {
+      const response = await apiFetch('/api/admin/verify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password })
@@ -90,7 +91,7 @@ export default function AdminPanel({ onClose, products, onDeleteProduct, onAddPr
     setLoading(true);
 
     try {
-      const response = await fetch('/api/products', {
+      const response = await apiFetch('/api/products', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -125,7 +126,7 @@ export default function AdminPanel({ onClose, products, onDeleteProduct, onAddPr
   const handleDeleteProductClick = async (id) => {
     if (window.confirm('Are you sure you want to delete this soap from the catalog?')) {
       try {
-        const response = await fetch(`/api/products/${id}`, {
+        const response = await apiFetch(`/api/products/${id}`, {
           method: 'DELETE',
           headers: { 'x-admin-password': adminToken }
         });
@@ -143,7 +144,7 @@ export default function AdminPanel({ onClose, products, onDeleteProduct, onAddPr
   const handleDeleteInquiryClick = async (id) => {
     if (window.confirm('Are you sure you want to delete this inquiry?')) {
       try {
-        const response = await fetch(`/api/feedback/${id}`, {
+        const response = await apiFetch(`/api/feedback/${id}`, {
           method: 'DELETE',
           headers: { 'x-admin-password': adminToken }
         });
@@ -164,7 +165,7 @@ export default function AdminPanel({ onClose, products, onDeleteProduct, onAddPr
     if (!email) return;
 
     try {
-      const response = await fetch('/api/orders/test-email', {
+      const response = await apiFetch('/api/orders/test-email', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

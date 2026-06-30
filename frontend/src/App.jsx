@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { apiFetch } from './api';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import StorySection from './components/StorySection';
@@ -37,7 +38,7 @@ export default function App() {
 
   const fetchProducts = async () => {
     try {
-      const response = await fetch('/api/products');
+      const response = await apiFetch('/api/products');
       const data = await response.json();
       if (response.ok) {
         setProducts(data);
