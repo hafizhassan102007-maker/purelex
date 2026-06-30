@@ -83,7 +83,7 @@ export default function ProductGrid({ products, onSelectProduct, onAddToCart, on
                     {product.title}
                   </h3>
                   <span className="font-sans text-lg font-semibold text-luxury-gold">
-                    ${product.price}
+                    Rs{product.price}
                   </span>
                 </div>
                 

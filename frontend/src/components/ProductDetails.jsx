@@ -7,7 +7,7 @@ export default function ProductDetails({ product, onClose, onAddToCart, onBuyNow
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 overflow-hidden">
         
         {/* Backdrop overlay */}
         <motion.div 
@@ -24,31 +24,31 @@ export default function ProductDetails({ product, onClose, onAddToCart, onBuyNow
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.9, y: 20 }}
           transition={{ type: 'spring', damping: 25, stiffness: 180 }}
-          className="relative bg-white w-full max-w-4xl shadow-2xl z-10 flex flex-col md:flex-row rounded-sm overflow-hidden"
+          className="relative bg-white w-full max-w-4xl shadow-2xl z-10 flex flex-col md:flex-row rounded-sm overflow-hidden max-h-[95vh]"
         >
           {/* Close button */}
           <button 
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 bg-white/95 rounded-full border border-luxury-champagne/20 text-luxury-charcoal hover:text-luxury-gold hover:scale-105 transition-all z-20 shadow-md"
+            className="absolute top-2 sm:top-4 right-2 sm:right-4 p-2 bg-white/95 rounded-full border border-luxury-champagne/20 text-luxury-charcoal hover:text-luxury-gold hover:scale-105 transition-all z-20 shadow-md"
           >
             <X size={18} />
           </button>
 
           {/* Left Column: Image view */}
-          <div className="w-full md:w-1/2 aspect-square md:aspect-auto md:h-inherit bg-luxury-alabaster relative">
+          <div className="w-full md:w-1/2 h-48 md:h-auto md:aspect-auto bg-luxury-alabaster relative flex-shrink-0">
             <img 
               src={product.imageUrl} 
               alt={product.title} 
               className="w-full h-full object-cover"
             />
             {/* Weight badge */}
-            <span className="absolute bottom-6 left-6 bg-luxury-charcoal text-white text-[10px] tracking-widest uppercase font-semibold px-3 py-1.5 rounded-sm">
+            <span className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 bg-luxury-charcoal text-white text-[10px] tracking-widest uppercase font-semibold px-3 py-1.5 rounded-sm">
               {product.weight || '120g'}
             </span>
           </div>
 
           {/* Right Column: Detailed info */}
-          <div className="w-full md:w-1/2 p-8 md:p-10 flex flex-col justify-between max-h-[90vh] overflow-y-auto">
+          <div className="w-full md:w-1/2 p-4 sm:p-6 md:p-10 flex flex-col justify-between overflow-y-auto">
             <div>
               {/* Brand and category */}
               <span className="text-[10px] uppercase tracking-[0.3em] text-luxury-gold font-semibold mb-2 block font-sans">
@@ -62,7 +62,7 @@ export default function ProductDetails({ product, onClose, onAddToCart, onBuyNow
               
               {/* Price */}
               <div className="font-sans text-2xl font-semibold text-luxury-gold mb-6">
-                ${product.price}
+                Rs{product.price}
               </div>
 
               {/* Full Description */}
