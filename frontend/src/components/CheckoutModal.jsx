@@ -111,13 +111,13 @@ export default function CheckoutModal({ isOpen, onClose, checkoutItems, onOrderS
                   {checkoutItems.map((item, idx) => (
                     <div key={idx} className="flex justify-between text-xs font-sans text-luxury-stone font-light">
                       <span>{item.title} (x{item.quantity})</span>
-                      <span>${(item.price * item.quantity).toFixed(2)}</span>
+                      <span>Rs{(item.price * item.quantity).toFixed(2)}</span>
                     </div>
                   ))}
                 </div>
                 <div className="flex justify-between border-t border-luxury-champagne/20 pt-2 font-sans font-bold text-luxury-charcoal text-sm">
                   <span>Total Amount</span>
-                  <span className="text-luxury-gold">${totalAmount.toFixed(2)}</span>
+                  <span className="text-luxury-gold">Rs{totalAmount.toFixed(2)}</span>
                 </div>
               </div>
 
@@ -237,7 +237,7 @@ export default function CheckoutModal({ isOpen, onClose, checkoutItems, onOrderS
                 </div>
                 <div className="flex justify-between border-b border-luxury-champagne/10 pb-2">
                   <span>Total Amount Paid:</span>
-                  <span className="font-bold text-luxury-gold">${placedOrder?.totalAmount.toFixed(2)}</span>
+                  <span className="font-bold text-luxury-gold">Rs{placedOrder?.totalAmount.toFixed(2)}</span>
                 </div>
                 <div className="pt-2 text-[10px] text-center italic text-luxury-stone font-light">
                   Our master artisan will begin curating your box shortly.

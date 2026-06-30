@@ -430,7 +430,7 @@ export default function AdminPanel({ onClose, products, onDeleteProduct, onAddPr
                     <img src={prod.imageUrl} alt={prod.title} className="w-16 h-16 object-cover bg-luxury-alabaster flex-shrink-0" />
                     <div className="flex-grow min-w-0">
                       <h4 className="font-serif text-sm font-bold text-luxury-charcoal truncate">{prod.title}</h4>
-                      <span className="text-xs text-luxury-gold font-semibold">${prod.price}</span>
+                      <span className="text-xs text-luxury-gold font-semibold">Rs{prod.price}</span>
                       <span className="text-[10px] text-luxury-stone font-light block uppercase tracking-wider">{prod.weight || '120g'}</span>
                     </div>
                     <button 
@@ -492,7 +492,7 @@ export default function AdminPanel({ onClose, products, onDeleteProduct, onAddPr
                       {order.items.map((item, idx) => (
                         <div key={idx} className="flex justify-between items-center text-xs font-sans text-luxury-stone">
                           <span>{item.title} (x{item.quantity})</span>
-                          <span className="font-semibold text-luxury-charcoal">${(item.price * item.quantity).toFixed(2)}</span>
+                          <span className="font-semibold text-luxury-charcoal">Rs{(item.price * item.quantity).toFixed(2)}</span>
                         </div>
                       ))}
                     </div>
@@ -500,7 +500,7 @@ export default function AdminPanel({ onClose, products, onDeleteProduct, onAddPr
                     {/* Total Amount */}
                     <div className="text-left md:text-right border-t md:border-t-0 border-luxury-champagne/10 pt-4 md:pt-0 self-stretch flex flex-row md:flex-col justify-between items-center md:justify-start md:items-end">
                       <span className="text-xs text-luxury-stone font-sans uppercase tracking-wider">Total amount</span>
-                      <span className="text-xl font-sans font-bold text-luxury-gold md:mt-1">${order.totalAmount.toFixed(2)}</span>
+                      <span className="text-xl font-sans font-bold text-luxury-gold md:mt-1">Rs{order.totalAmount.toFixed(2)}</span>
                     </div>
                   </div>
                 ))}

@@ -77,7 +77,7 @@ export default function CartDrawer({ isOpen, onClose, cartItems, onUpdateQuantit
                             {item.title}
                           </h4>
                           <span className="font-sans text-sm font-semibold text-luxury-gold ml-2">
-                            ${(item.price * item.quantity).toFixed(2)}
+                            Rs{(item.price * item.quantity).toFixed(2)}
                           </span>
                         </div>
                         
@@ -119,7 +119,7 @@ export default function CartDrawer({ isOpen, onClose, cartItems, onUpdateQuantit
                 <div className="p-6 border-t border-luxury-champagne/15 bg-luxury-ivory">
                   <div className="flex justify-between items-center mb-6">
                     <span className="font-serif text-sm uppercase tracking-widest text-luxury-stone">Subtotal</span>
-                    <span className="font-sans text-xl font-bold text-luxury-charcoal">${subtotal.toFixed(2)}</span>
+                    <span className="font-sans text-xl font-bold text-luxury-charcoal">Rs{subtotal.toFixed(2)}</span>
                   </div>
                   
                   <p className="text-[11px] font-sans text-luxury-stone font-light mb-6">
